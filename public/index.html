@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Note Generator | AI-Powered Study Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>StudyNotes AI</h1>
+            </div>
+            <nav>
+                <a href="#"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-history"></i> History</a>
+                <a href="#"><i class="fas fa-star"></i> Premium</a>
+                <button class="btn-login" onclick="login()">
+                    <i class="fas fa-user"></i> Login
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Transform Your Study Materials Into Perfect Notes</h2>
+            <p>Upload lectures, textbooks, or paste text. Our AI generates organized study notes in seconds!</p>
+            <button class="btn-primary" onclick="startTutorial()">
+                <i class="fas fa-play"></i> Get Started
+            </button>
+        </section>
+
+        <!-- Generator App -->
+        <div class="app-wrapper">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="section-header">
+                    <i class="fas fa-edit"></i>
+                    <h3>Input Your Content</h3>
+                </div>
+
+                <!-- File Upload -->
+                <div class="upload-box" id="uploadBox" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h4>Click to Upload or Drag & Drop</h4>
+                    <p>Supports: PDF, DOCX, TXT, Images (OCR)</p>
+                    <input type="file" id="fileInput" hidden accept=".pdf,.docx,.txt,.jpg,.png">
+                </div>
+
+                <div class="or-divider">
+                    <span>OR</span>
+                </div>
+
+                <!-- Text Input -->
+                <textarea id="textInput" placeholder="Paste your lecture notes, textbook content, or any study material here...&#10;&#10;Example: 'Photosynthesis is the process by which plants convert light energy into chemical energy...'"></textarea>
+
+                <!-- Note Type Options -->
+                <div class="options-grid">
+                    <div class="option-card active" onclick="selectOption('summary')">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>Summary</h4>
+                        <p>Concise overview</p>
+                    </div>
+                    <div class="option-card" onclick="selectOption('bullet')">
+                        <i class="fas fa-list"></i>
+                        <h4>Bullet Points</h4>
+                        <p>Key points listed</p>
+                    </div>
+                    <div class="option-card" onclick="selectOption('flashcards')">
+                        <i class="fas fa-layer-group"></i>
+                        <h4>Flashcards</h4>
+                        <p>Q&A format</p>
+                    </div>
+                    <div class="option-card" onclick="selectOption('mindmap')">
+                        <i class="fas fa-project-diagram"></i>
+                        <h4>Mind Map</h4>
+                        <p>Visual structure</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="generateNotes()">
+                        <i class="fas fa-magic"></i> Generate Notes
+                    </button>
+                    <button class="btn-secondary" onclick="clearInput()">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                    <button class="btn-secondary" onclick="loadExample()">
+                        <i class="fas fa-lightbulb"></i> Load Example
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="output-section">
+                <div class="section-header">
+                    <i class="fas fa-file-download"></i>
+                    <h3>Generated Notes</h3>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div class="spinner" id="loadingSpinner"></div>
+
+                <!-- Output Display -->
+                <div class="output-display" id="outputDisplay">
+                    <div class="placeholder-output">
+                        <i class="fas fa-robot"></i>
+                        <h4>Your Notes Will Appear Here</h4>
+                        <p>Enter content on the left and click "Generate Notes"</p>
+                    </div>
+                </div>
+
+                <!-- Output Actions -->
+                <div class="output-actions">
+                    <button class="btn-secondary" onclick="copyToClipboard()">
+                        <i class="fas fa-copy"></i> Copy Text
+                    </button>
+                    <button class="btn-secondary" onclick="downloadNotes()">
+                        <i class="fas fa-file-pdf"></i> Save as PDF
+                    </button>
+                    <button class="btn-secondary" onclick="saveToHistory()">
+                        <i class="fas fa-save"></i> Save Notes
+                    </button>
+                    <button class="btn-secondary" onclick="shareNotes()">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2>Why Choose StudyNotes AI?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Instant Generation</h3>
+                    <p>Get notes in seconds, not hours</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Smart AI</h3>
+                    <p>Extracts key concepts automatically</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile Friendly</h3>
+                    <p>Works perfectly on all devices</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Privacy Focused</h3>
+                    <p>Your data stays on your device</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Notes -->
+        <section class="recent-notes">
+            <h2><i class="fas fa-history"></i> Recent Notes</h2>
+            <div class="notes-grid" id="notesGrid">
+                <!-- Notes will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2024 StudyNotes AI. Made with ❤️ for students worldwide.</p>
+            <p class="disclaimer">This tool uses AI to generate study materials. Always verify content accuracy.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
